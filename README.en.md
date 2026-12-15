@@ -2,12 +2,20 @@
 
 🌐 [简体中文](README.md) · **English**
 
+> [!WARNING]
+> **Maintenance paused · 2026-12-15**
+>
+> Following China's [new rules on external trading system access](https://www.amac.org.cn/xwfb/tzgg/202608/t20260828_28053.html), individual accounts face tighter restrictions on external QMT access. At my broker, account queries through the external Python API are effectively unusable with my account. I can no longer reliably test the integration, so feature development, broker compatibility work and routine maintenance are on hold. There is no date for resumption.
+>
+> The rules concern external order routing. They do not mean all retail QMT terminals or read-only market data feeds have stopped working. Existing releases remain available for reference. Check access with your broker.
+>
+> Separately, I plan to explore **Computer Use** for viewing positions and checking strategy reports on an authorized desktop. The user handles login, unlocking and trade confirmation. This is not a feature of QMT-MCP.
+
 [![CI](https://github.com/juju-w/qmt-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/juju-w/qmt-mcp/actions/workflows/ci.yml)
 [![Release](https://github.com/juju-w/qmt-mcp/actions/workflows/release.yml/badge.svg)](https://github.com/juju-w/qmt-mcp/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue?logo=python&logoColor=white)](#)
 [![image: ghcr.io/juju-w/qmt-mcp](https://img.shields.io/badge/image-ghcr.io%2Fjuju--w%2Fqmt--mcp-2496ED?logo=docker&logoColor=white)](https://github.com/juju-w/qmt-mcp/pkgs/container/qmt-mcp)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Stars](https://img.shields.io/github/stars/juju-w/qmt-mcp?style=social)](https://github.com/juju-w/qmt-mcp/stargazers)
 
 Expose the Windows **QMT / MiniQMT terminal** to AI agents over **MCP (Model
@@ -20,9 +28,9 @@ Docker appliance runs broker-neutral, isolated Wine instances.
 > in parallel.
 
 <p align="center">
-  <img src="docs/illustrations/qmt-mcp-agent-workflow-en.webp" width="960" alt="A user gives an AI Agent several natural-language tasks; the Agent uses QMT-MCP xtdata and xttrade capabilities for market data, research, portfolio risk, and planned conditional trading">
+  <img src="docs/illustrations/qmt-mcp-agent-workflow-en.webp" width="960" alt="Original QMT-MCP concept for market data, research, portfolio risk and conditional trading">
 </p>
-<p align="center"><sub>xtdata scenarios are available today; xttrade account and portfolio queries require broker permission, while conditional trading remains a planned extension.</sub></p>
+<p align="center"><sub>Original concept. Data and account access depend on broker permissions. Conditional trading was not implemented.</sub></p>
 
 > **1.0 protocol requirement**: QMT-MCP supports only stable MCP `2026-07-28`
 > over stateless Streamable HTTP. Hosts must support `server/discover` and
@@ -179,7 +187,7 @@ confirmation tasks where plain text is insufficient. See
 > `QMT_ENABLE_XTTRADE_QUERY=1` **and** an account allowlist `QMT_TRADE_ACCOUNTS`,
 > and the broker must have granted programmatic-trading permission for the success
 > paths (otherwise `not_authorized`, gracefully). **Strictly read-only, no order/cancel/transfer**.
-> Success paths await a permissioned account (PRs welcome).
+> Successful account queries remain unverified by the maintainer.
 
 ### Tool contracts and profiles
 
@@ -390,24 +398,14 @@ registry receives the same image digest without a second build. See
 [`docs/RELEASE.md`](docs/RELEASE.md) for cache, mirror, and retry configuration,
 and [`CONTRIBUTING.md`](CONTRIBUTING.md) for accepted types and bump rules.
 
-## Contributing / Help wanted 🙋
+## Feedback and security
 
-The biggest ask is **feature 04 (read-only account queries via `xttrade`)**:
-validating the success paths needs an account with **"programmatic trading /
-external Python API" permission** (`m_nPythonConnectNet`), which the maintainer
-does not have (below the broker's threshold) — so only the "graceful
-not-authorized" path can be tested locally. **If you have a permissioned account,
-PRs that help get 04 working are very welcome** — see
-[`specs/004`](specs/004-account-query-tools/spec.md).
-
-Other contributions (market-data tools, deployment examples, docs) are welcome
-too. See [`CONTRIBUTING.md`](CONTRIBUTING.md); report security issues privately per
-[`SECURITY.md`](SECURITY.md).
+Issues and PRs may go unanswered while maintenance is paused. Do not share account
+details, tokens or raw trading logs. Report security issues privately per [`SECURITY.md`](SECURITY.md).
 
 ## Sponsor ☕
 
-Built and maintained in my spare time, fully open-source and free — but it leans
-heavily on AI coding assistants (subscriptions aren't cheap 😅). If it helped you,
+The project remains free and open source. If an existing release helped you,
 a coffee toward the AI-subscription cost is hugely appreciated — and a ⭐ Star helps
 too! 🙏
 

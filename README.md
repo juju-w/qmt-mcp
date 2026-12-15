@@ -2,6 +2,15 @@
 
 **简体中文** · [English](README.en.md)
 
+> [!WARNING]
+> **暂停维护 · 2026-12-15**
+>
+> 随着[交易系统外部接入新规](https://www.amac.org.cn/xwfb/tzgg/202608/t20260828_28053.html)实施，个人账户的 QMT 外部接入受到更多限制。在我使用的券商和账户环境下，依赖外部 Python 接口的账户查询已基本无法使用，也无法持续做实机验证。因此暂停功能开发、券商适配与日常维护，暂无恢复时间。
+>
+> 新规针对外部交易指令接入，不代表所有个人 QMT 或只读行情接口都已停用。已有版本保留供参考，实际可用性请以券商授权为准。
+>
+> 下一步将独立探索 **Computer Use**：在本人授权的桌面上查看持仓、核对策略报告。登录、解锁和交易确认由本人完成。这不是 QMT-MCP 已提供的功能。
+
 [![CI](https://github.com/juju-w/qmt-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/juju-w/qmt-mcp/actions/workflows/ci.yml)
 [![Release](https://github.com/juju-w/qmt-mcp/actions/workflows/release.yml/badge.svg)](https://github.com/juju-w/qmt-mcp/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -19,9 +28,9 @@ Code、自建 Agent 和 `qmtctl` 都通过 Streamable HTTP MCP 获取行情和�
 > Streamable HTTP。MCP Host 必须支持 `server/discover` 和每请求元数据。
 
 <p align="center">
-  <img src="docs/illustrations/qmt-mcp-agent-workflow.webp" width="960" alt="用户向 AI Agent 提出多个自然语言任务，Agent 通过 QMT-MCP 的 xtdata 和 xttrade 能力获取行情、研究、组合风险以及计划中的条件交易结果">
+  <img src="docs/illustrations/qmt-mcp-agent-workflow.webp" width="960" alt="QMT-MCP 原设计中的行情、研究、组合风险和条件交易场景">
 </p>
-<p align="center"><sub>xtdata 场景已经可用；xttrade 账户和组合查询需要券商权限，条件交易是框架预留的计划中能力。</sub></p>
+<p align="center"><sub>原设计示意。行情及账户查询依赖券商授权，项目未提供条件交易功能。</sub></p>
 
 ## 它解决的核心问题
 
@@ -376,19 +385,14 @@ Python 依赖。也可以配置阿里云 ACR 等国内仓库，CI 会复制同�
 [`docs/RELEASE.md`](docs/RELEASE.md)，版本增量映射见
 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
-## 参与贡献 / Help wanted 🙋
+## 反馈与安全
 
-最需要社区帮忙的是 **04 账户查询工具（`xttrade` 只读）**：联调"成功路径"需要一个**已开通
-「程序化交易 / 外部 Python 接口」权限**（`m_nPythonConnectNet`）的账户，而我自己的账户没有此权限
-（达不到券商门槛），只能验证"未授权时优雅降级"。**如果你有已开通权限的账户，欢迎一起把 04 跑通并提
-PR** —— 见 [`specs/004`](specs/004-account-query-tools/spec.md)。
-
-其它方向（行情工具、部署示例、文档等）也欢迎 PR。流程见 [`CONTRIBUTING.md`](CONTRIBUTING.md)；
+暂停维护期间，Issue 和 PR 可能无法及时处理。请勿提交账户资料、令牌或原始交易日志。
 安全问题请按 [`SECURITY.md`](SECURITY.md) 私下报告。
 
 ## 赞助支持 ☕
 
-业余时间开发维护，完全开源免费，但开发重度依赖 AI 编程助手（订阅费不便宜 😅）。如果项目帮到你，
+项目完全开源免费。如果已有版本帮到了你，
 欢迎请我喝杯咖啡 / 支持 AI 订阅费——也欢迎点个 ⭐ Star！🙏
 
 | 微信 | 支付宝 |

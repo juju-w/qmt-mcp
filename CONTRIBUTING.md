@@ -3,10 +3,9 @@
 Thanks for your interest! This is a broker-agnostic QMT-MCP appliance. Please read
 `README.md` (overview) and `AGENT.md` (project map + hard-won gotchas) first.
 
-**Help especially wanted**: feature 004 (read-only account-query tools) needs an
-account with broker *programmatic-trading permission* (`m_nPythonConnectNet`) to
-validate the success paths — the maintainer does not have it. If you do, PRs that
-help get 004 working are very welcome. See `specs/004-*`.
+**Maintenance is paused as of 2026-12-15.** See the [project notice](README.en.md).
+The guidance below is retained for reference. Issues and PRs may go unanswered.
+Never share broker credentials, account details or raw trading logs.
 
 ## Ground rules (read before pushing)
 

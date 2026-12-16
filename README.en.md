@@ -8,8 +8,6 @@
 > Following China's [new rules on external trading system access](https://www.amac.org.cn/xwfb/tzgg/202608/t20260828_28053.html), individual accounts face tighter restrictions on external QMT access. At my broker, account queries through the external Python API are effectively unusable with my account. I can no longer reliably test the integration, so feature development, broker compatibility work and routine maintenance are on hold. There is no date for resumption.
 >
 > The rules concern external order routing. They do not mean all retail QMT terminals or read-only market data feeds have stopped working. Existing releases remain available for reference. Check access with your broker.
->
-> Separately, I plan to explore **Computer Use** for viewing positions and checking strategy reports on an authorized desktop. The user handles login, unlocking and trade confirmation. This is not a feature of QMT-MCP.
 
 [![CI](https://github.com/juju-w/qmt-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/juju-w/qmt-mcp/actions/workflows/ci.yml)
 [![Release](https://github.com/juju-w/qmt-mcp/actions/workflows/release.yml/badge.svg)](https://github.com/juju-w/qmt-mcp/actions/workflows/release.yml)

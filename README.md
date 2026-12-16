@@ -8,8 +8,6 @@
 > 随着[交易系统外部接入新规](https://www.amac.org.cn/xwfb/tzgg/202608/t20260828_28053.html)实施，个人账户的 QMT 外部接入受到更多限制。在我使用的券商和账户环境下，依赖外部 Python 接口的账户查询已基本无法使用，也无法持续做实机验证。因此暂停功能开发、券商适配与日常维护，暂无恢复时间。
 >
 > 新规针对外部交易指令接入，不代表所有个人 QMT 或只读行情接口都已停用。已有版本保留供参考，实际可用性请以券商授权为准。
->
-> 下一步将独立探索 **Computer Use**：在本人授权的桌面上查看持仓、核对策略报告。登录、解锁和交易确认由本人完成。这不是 QMT-MCP 已提供的功能。
 
 [![CI](https://github.com/juju-w/qmt-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/juju-w/qmt-mcp/actions/workflows/ci.yml)
 [![Release](https://github.com/juju-w/qmt-mcp/actions/workflows/release.yml/badge.svg)](https://github.com/juju-w/qmt-mcp/actions/workflows/release.yml)
